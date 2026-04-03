@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cymbiotika — TOF Campaign Funnel Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── BRAND TOKENS — Cymbiotika Brand Guidelines Aug 2025 ────────── */
+:root {
+  /* Primary palette */
+  --green:      #173F35;   /* Cymbiotika Green — PMS 567 */
+  --green-l:    #E6EDE9;   /* Light Green */
+  --green-m:    #2A5C4E;   /* tinted for hover states */
+  --black:      #000000;
+  --white:      #FFFFFF;
+
+  /* Product secondary colours (packaging) */
+  --glut:       #005E62;   /* Glutathione */
+  --mag:        #C1D0A6;   /* Magnesium */
+  --vitc:       #C9612E;   /* Vitamin C */
+  --d3:         #EFD383;   /* D3 */
+
+  /* Functional greys (derived from brand palette, not in guidelines) */
+  --grey-900:   #1A1A1A;
+  --grey-700:   #3D3D3A;
+  --grey-500:   #73726C;
+  --grey-300:   #B4B2AA;
+  --grey-100:   #F2F2F0;
+  --grey-50:    #F9F9F7;
+
+  /* Surfaces */
+  --bg:         var(--white);
+  --bg2:        var(--grey-50);
+  --bg3:        var(--green-l);
+  --bg4:        #DDEAE2;
+
+  /* Lines */
+  --line:       rgba(23,63,53,0.12);
+  --line-m:     rgba(23,63,53,0.22);
+
+  /* Text */
+  --text:       var(--grey-900);
+  --text-m:     var(--grey-500);
+  --text-s:     var(--grey-300);
+  --text-inv:   var(--white);
+
+  /* Semantic */
+  --red:        #A32D1A;
+
+  /* Typography — Brand Guidelines:
+     H1/titles: Neue Haas Grotesk Display Pro (per UX update)
+     Body/CTAs: Neue Haas Grotesk Display Pro
+     Eyebrows/subheads: Neue Haas all caps +75 tracking
+     Serif accent: Ivy Journal Light Italic (for key word emphasis)
+     Web equivalents: Barlow ≈ Neue Haas, Cormorant Garamond ≈ Ivy Journal */
+  --font-head:  "Barlow","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-body:  "Barlow","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-serif: "Cormorant Garamond","Georgia",serif; /* italic accent only */
+  --font-mono:  "Barlow","Helvetica Neue",monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Max-width constraint — caps at 1520px, centred on wide/ultrawide screens */
+/* ── HEADER ── brand: white bg, green accent, Neue Haas h1 ─────── */
+header {
+  padding: 22px 48px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  background: var(--white);
+  z-index: 100;
+  /* Cap header content at 1520px and centre on wide screens */
+  max-width: 100%;
+}
+
+/* Brand mark SVG in header */
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* H1 — Neue Haas Grotesk Display Pro per UX update: sentence case, tracking -30 */
+.header-left h1 {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--green);
+  letter-spacing: -0.02em;
+}
+
+/* Eyebrow / subhead — Neue Haas all caps, tracking +75 */
+.header-left p {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-m);
+  margin-top: 3px;
+  font-family: var(--font-body);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.header-right {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-m);
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-m);
+  font-family: var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-m);
+  padding: 6px 14px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* ── MAIN CANVAS ─────────────────────────────────────────────────── */
+main {
+  padding: 40px 48px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--white);
+  min-width: 900px; /* ensures ads row never clips — horizontal scroll on narrow viewports */
+}
+
+
+/* ── TIER ────────────────────────────────────────────────────────── */
+.tier { position: relative; }
+
+.tier-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* Tier labels — Neue Haas eyebrow: all caps, +75 tracking */
+.tier-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: var(--grey-500);
+  white-space: nowrap;
+}
+
+.tier-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.tier-badge {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  padding: 3px 12px;
+  border-radius: 2px;
+  color: var(--grey-500);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.nodes-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.col-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: center;
+}
+
+/* Column labels — Neue Haas eyebrow */
+.col-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--grey-300);
+  letter-spacing: 0.07em;
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+/* ── NODES — clean, brand-aligned ───────────────────────────────── */
+.node {
+  border-radius: 2px;
+  padding: 10px 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  position: relative;
+  text-align: left;
+  user-select: none;
+  line-height: 1.4;
+  min-width: 130px;
+}
+
+/* Node title — Neue Haas body, sentence case */
+.node .n-title {
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  display: block;
+  letter-spacing: 0.01em;
+}
+
+/* Node sub — Neue Haas light */
+.node .n-sub {
+  font-size: 11px;
+  font-weight: 300;
+  opacity: 0.7;
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-body);
+  letter-spacing: 0.01em;
+}
+
+.node .n-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 2px;
+  margin-top: 4px;
+  font-family: var(--font-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.node:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(23,63,53,0.12); }
+.node.dimmed { opacity: 0.12; transform: none; box-shadow: none; }
+.node.active { transform: translateY(-1px); }
+
+/* Node types — using brand palette */
+/* Ads: Cymbiotika Green tint */
+.node-ad {
+  background: rgba(23,63,53,0.06);
+  border-color: rgba(23,63,53,0.2);
+  color: var(--green);
+}
+/* LPs: Light Green surface */
+.node-lp {
+  background: var(--green-l);
+  border-color: rgba(23,63,53,0.18);
+  color: var(--green);
+}
+/* Email: darker green tint */
+.node-email {
+  background: rgba(23,63,53,0.1);
+  border-color: rgba(23,63,53,0.28);
+  color: var(--green);
+}
+/* Email LPs: product colour accent (warm) */
+.node-elp {
+  background: rgba(201,97,46,0.06);
+  border-color: rgba(201,97,46,0.22);
+  color: #8B3A14;
+}
+/* End/quiz: Light Green */
+.node-end {
+  background: var(--green-l);
+  border-color: rgba(23,63,53,0.22);
+  color: var(--green);
+}
+/* Products: use their own secondary colours */
+.node-product {
+  background: var(--grey-50);
+  border-color: var(--line-m);
+  color: var(--grey-700);
+}
+
+/* Active states */
+.node-ad.active    { background: rgba(23,63,53,0.12); border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+.node-lp.active    { background: rgba(23,63,53,0.1); border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+.node-email.active { background: rgba(23,63,53,0.16); border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+.node-elp.active   { background: rgba(201,97,46,0.12); border-color: #C9612E; box-shadow: 0 0 0 1px #C9612E; }
+
+/* Badges — brand-consistent */
+.badge-no-brand { background: rgba(163,45,26,0.08); color: #8B2910; border: 1px solid rgba(163,45,26,0.2); }
+.badge-brand    { background: rgba(23,63,53,0.1); color: var(--green); border: 1px solid rgba(23,63,53,0.2); }
+.badge-convert  { background: rgba(23,63,53,0.08); color: var(--green); border: 1px solid rgba(23,63,53,0.15); }
+.badge-token    { background: rgba(201,97,46,0.08); color: #7A3210; border: 1px solid rgba(201,97,46,0.2); }
+
+/* ── CONNECTORS ──────────────────────────────────────────────────── */
+.connector-zone {
+  height: 44px;
+  position: relative;
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.connector-zone svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Merge label — Neue Haas eyebrow style */
+.merge-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--green);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  background: var(--green-l);
+  border: 1px solid rgba(23,63,53,0.2);
+  padding: 6px 20px;
+  border-radius: 20px;
+  z-index: 1;
+  position: relative;
+}
+
+/* ── DETAIL PANEL ────────────────────────────────────────────────── */
+#panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(23,63,53,0.35);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  backdrop-filter: blur(2px);
+}
+
+#panel-overlay.open { opacity: 1; pointer-events: all; }
+
+#detail-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(520px, 92vw);
+  background: var(--white);
+  border-left: 1px solid var(--line-m);
+  z-index: 201;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  display: flex;
+  flex-direction: column;
+}
+
+#detail-panel.open { transform: translateX(0); }
+
+.panel-header {
+  padding: 24px 28px 18px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--white);
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Green top border on panel = brand accent strip */
+.panel-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--green);
+}
+
+.panel-header-left { flex: 1; }
+
+/* Panel type label — Neue Haas eyebrow */
+.panel-type-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-500);
+  margin-bottom: 6px;
+}
+
+/* Panel title — Neue Haas Display, sentence case, per UX h1 update */
+.panel-title {
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--green);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.panel-close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-m);
+  background: transparent;
+  color: var(--grey-500);
+  cursor: pointer;
+  border-radius: 2px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.panel-close:hover { background: var(--green-l); color: var(--green); border-color: var(--green); }
+
+.panel-body {
+  padding: 24px 28px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Section label — Neue Haas eyebrow */
+.panel-section-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-500);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-section p {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--grey-700);
+  line-height: 1.7;
+  font-family: var(--font-body);
+}
+
+.panel-section p strong {
+  color: var(--grey-900);
+  font-weight: 500;
+}
+
+.detail-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-list li {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--grey-700);
+  line-height: 1.65;
+  padding-left: 16px;
+  position: relative;
+  font-family: var(--font-body);
+}
+
+.detail-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-size: 11px;
+}
+
+.detail-list li strong { color: var(--grey-900); font-weight: 500; }
+
+.stat-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.stat-chip {
+  background: var(--green-l);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.stat-chip .stat-val {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--green);
+  display: block;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.stat-chip .stat-lbl {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--grey-500);
+  font-family: var(--font-body);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Code block — Neue Haas mono treatment */
+.code-block {
+  background: var(--grey-50);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  border-radius: 0 2px 2px 0;
+  padding: 12px 14px;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  color: var(--green);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.panel-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+
+.tag-no-brand { background: rgba(163,45,26,0.08); color: #8B2910; }
+.tag-brand    { background: rgba(23,63,53,0.1); color: var(--green); }
+.tag-convert  { background: rgba(23,63,53,0.08); color: var(--green); }
+.tag-data     { background: rgba(201,97,46,0.08); color: #7A3210; }
+.tag-legal    { background: rgba(163,45,26,0.08); color: #8B2910; }
+.tag-day      { background: var(--green-l); color: var(--green); }
+
+.route-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.route-pill {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--line-m);
+  color: var(--green);
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--green-l);
+}
+
+.route-pill:hover { background: var(--green); color: var(--white); border-color: var(--green); }
+
+/* Alert — uses brand red */
+.alert-box {
+  background: rgba(163,45,26,0.05);
+  border: 1px solid rgba(163,45,26,0.2);
+  border-left: 3px solid var(--red);
+  border-radius: 0 2px 2px 0;
+  padding: 13px 15px;
+  font-size: 13px;
+  font-weight: 300;
+  color: #6B1A0A;
+  line-height: 1.6;
+  font-family: var(--font-body);
+}
+
+.alert-box strong { color: #4A1106; font-weight: 500; }
+
+.success-box {
+  background: rgba(23,63,53,0.05);
+  border: 1px solid rgba(23,63,53,0.15);
+  border-left: 3px solid var(--green);
+  border-radius: 0 2px 2px 0;
+  padding: 13px 15px;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--green);
+  line-height: 1.6;
+  font-family: var(--font-body);
+}
+
+.divider { height: 1px; background: var(--line); margin: 0; }
+
+/* Flow arrows */
+.flow-arrow {
+  text-align: center;
+  color: var(--green);
+  font-size: 16px;
+  margin: 6px 0;
+  display: block;
+  opacity: 0.4;
+}
+
+/* Product row */
+.product-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ── RESPONSIVE + MAX-WIDTH ──────────────────────────────────────── */
+
+/* .wrap caps layout at 1520px and centres on wide/ultrawide screens */
+.wrap {
+  max-width: 1520px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Header and main use consistent padding within the wrap */
+header { padding-left: 48px; padding-right: 48px; }
+main   { padding-left: 48px; padding-right: 48px; }
+
+/* Large screens: widen nodes slightly */
+@media (min-width: 1400px) {
+  .node { min-width: 138px; }
+}
+
+/* Medium screens */
+@media (max-width: 1100px) {
+  header { padding: 16px 28px; }
+  main   { padding: 28px 28px 60px; }
+  .nodes-row { flex-wrap: wrap; gap: 8px; }
+  .node { min-width: 120px; }
+  .tier-badge { display: none; }
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+  header { padding: 14px 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .header-right { flex-wrap: wrap; gap: 12px; }
+  main   { padding: 24px 20px 60px; }
+  .nodes-row { flex-wrap: wrap; justify-content: flex-start; }
+  .node { min-width: 110px; }
+  .node .n-title { font-size: 12px; }
+  .node .n-sub   { font-size: 10px; }
+  .tier-label { font-size: 10px; }
+  #detail-panel { width: 100vw; }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  header { padding: 12px 16px; }
+  main   { padding: 18px 16px 48px; min-width: 340px; }
+  .node { min-width: 100px; padding: 8px 10px; }
+  .node .n-title { font-size: 11px; }
+  .node .n-badge { display: none; }
+  .panel-body { padding: 18px 20px 32px; }
+  .panel-header { padding: 18px 20px 14px; }
+  .panel-title { font-size: 20px; }
+  .legend { display: none; }
+}
+
+/* ── ANIMATIONS ──────────────────────────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.tier { animation: fadeIn 0.35s ease both; }
+.tier:nth-child(1) { animation-delay: 0.04s; }
+.tier:nth-child(2) { animation-delay: 0.08s; }
+.tier:nth-child(3) { animation-delay: 0.12s; }
+.tier:nth-child(4) { animation-delay: 0.16s; }
+.tier:nth-child(5) { animation-delay: 0.20s; }
+.tier:nth-child(6) { animation-delay: 0.24s; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="header-left">
+    <!-- Cymbiotika brand mark — simplified SVG approximation of the tree/sphere mark -->
+    <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="20" cy="20" r="18.5" stroke="#173F35" stroke-width="1.5"/>
+      <circle cx="20" cy="16" r="10" stroke="#173F35" stroke-width="1.2" fill="none"/>
+      <circle cx="20" cy="16" r="6.5" stroke="#173F35" stroke-width="1.2" fill="none"/>
+      <circle cx="20" cy="16" r="3" stroke="#173F35" stroke-width="1.2" fill="none"/>
+      <line x1="20" y1="6.5" x2="20" y2="30" stroke="#173F35" stroke-width="1.2"/>
+      <line x1="13" y1="24" x2="20" y2="30" stroke="#173F35" stroke-width="1.2"/>
+      <line x1="16" y1="26.5" x2="20" y2="30" stroke="#173F35" stroke-width="1.2"/>
+      <line x1="27" y1="24" x2="20" y2="30" stroke="#173F35" stroke-width="1.2"/>
+      <line x1="24" y1="26.5" x2="20" y2="30" stroke="#173F35" stroke-width="1.2"/>
+    </svg>
+    <div>
+      <h1>Cymbiotika — TOF Campaign Funnel Map</h1>
+      <p>Ad · Landing Page · Email Flow · Email LPs · Conversion &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Internal use only</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#173F35"></div>TOF Ads (12)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#2A5C4E"></div>Landing Pages (5)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#173F35;opacity:.6"></div>Email Flow (5)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#C9612E"></div>Email LPs (4)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#B0C08A"></div>Conversion</div>
+    </div>
+    <div class="hint">Click any node for details</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── TIER 1: ADS ──────────────────────────────────────────────── -->
+  <div class="tier">
+    <div class="tier-header">
+      <span class="tier-label">Paid Ads — DISRUPT Stage</span>
+      <div class="tier-rule"></div>
+      <span class="tier-badge">No brand · No product · No buy CTA</span>
+    </div>
+    <div class="nodes-row" id="ads-row">
+
+      <div class="col-group">
+        <div class="col-label">Hook-first</div>
+        <div class="node node-ad" id="a1" data-group="lp1" onclick="openPanel('a1')">
+          <span class="n-title">#1 — The 20% Ad</span>
+          <span class="n-sub">Absorption shock</span>
+        </div>
+        <div class="node node-ad" id="a7" data-group="lp1" onclick="openPanel('a7')">
+          <span class="n-title">#7 — Dirty Math</span>
+          <span class="n-sub">500mg → 100mg</span>
+        </div>
+      </div>
+
+      <div class="col-group">
+        <div class="col-label">Format</div>
+        <div class="node node-ad" id="a3" data-group="lp2" onclick="openPanel('a3')">
+          <span class="n-title">#3 — Paying for This</span>
+          <span class="n-sub">Capsule fails</span>
+        </div>
+        <div class="node node-ad" id="a6" data-group="lp2" onclick="openPanel('a6')">
+          <span class="n-title">#6 — Outdated Format</span>
+          <span class="n-sub">Invented 1833</span>
+        </div>
+      </div>
+
+      <div class="col-group">
+        <div class="col-label">Delivery science</div>
+        <div class="node node-ad" id="a2" data-group="lp3" onclick="openPanel('a2')">
+          <span class="n-title">#2 — Cost Question</span>
+          <span class="n-sub">Price reframe</span>
+        </div>
+        <div class="node node-ad" id="a4" data-group="lp3" onclick="openPanel('a4')">
+          <span class="n-title">#4 — Biology Class</span>
+          <span class="n-sub">Gut barrier</span>
+        </div>
+        <div class="node node-ad" id="a5" data-group="lp3" onclick="openPanel('a5')">
+          <span class="n-title">#5 — 3× Graph</span>
+          <span class="n-sub">Blood curve visual</span>
+        </div>
+      </div>
+
+      <div class="col-group">
+        <div class="col-label">Value gap</div>
+        <div class="node node-ad" id="a9" data-group="lp4" onclick="openPanel('a9')">
+          <span class="n-title">#9 — Diff. Reality</span>
+          <span class="n-sub">Same claim, not same</span>
+        </div>
+        <div class="node node-ad" id="a10" data-group="lp4" onclick="openPanel('a10')">
+          <span class="n-title">#10 — 3× Absorption</span>
+          <span class="n-sub">Quiet differentiator</span>
+        </div>
+      </div>
+
+      <div class="col-group">
+        <div class="col-label">Loyalty challenge</div>
+        <div class="node node-ad" id="a8" data-group="lp5" onclick="openPanel('a8')">
+          <span class="n-title">#8 — UGC Skeptic</span>
+          <span class="n-sub">Personal realization</span>
+        </div>
+        <div class="node node-ad" id="a11" data-group="lp5" onclick="openPanel('a11')">
+          <span class="n-title">#11 — Clinically Tested</span>
+          <span class="n-sub">The Loophole</span>
+        </div>
+        <div class="node node-ad" id="a12" data-group="lp5" onclick="openPanel('a12')">
+          <span class="n-title">#12 — Loyal To</span>
+          <span class="n-sub">The Habit Trap</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <span class="flow-arrow">↓</span>
+
+  <!-- ── TIER 2: TOF LPs ──────────────────────────────────────────── -->
+  <div class="tier">
+    <div class="tier-header">
+      <span class="tier-label">TOF Landing Pages — EDUCATE Stage · Email Capture</span>
+      <div class="tier-rule"></div>
+      <span class="tier-badge">No brand · No product · Email CTA only</span>
+    </div>
+    <div class="nodes-row" id="lps-row">
+      <div class="node node-lp" id="lp1" data-group="lp1" style="width:158px" onclick="openPanel('lp1')">
+        <span class="n-title">LP 1</span>
+        <span class="n-sub">Wasting what you pay for</span>
+        <span class="n-badge badge-no-brand">No brand</span>
+      </div>
+      <div class="node node-lp" id="lp2" data-group="lp2" style="width:158px" onclick="openPanel('lp2')">
+        <span class="n-title">LP 2</span>
+        <span class="n-sub">Delivery format problem</span>
+        <span class="n-badge badge-no-brand">No brand</span>
+      </div>
+      <div class="node node-lp" id="lp3" data-group="lp3" style="width:158px" onclick="openPanel('lp3')">
+        <span class="n-title">LP 3</span>
+        <span class="n-sub">Science of absorption</span>
+        <span class="n-badge badge-no-brand">No brand</span>
+      </div>
+      <div class="node node-lp" id="lp4" data-group="lp4" style="width:158px" onclick="openPanel('lp4')">
+        <span class="n-title">LP 4</span>
+        <span class="n-sub">Why price diff is real</span>
+        <span class="n-badge badge-no-brand">No brand</span>
+      </div>
+      <div class="node node-lp" id="lp5" data-group="lp5" style="width:158px" onclick="openPanel('lp5')">
+        <span class="n-title">LP 5</span>
+        <span class="n-sub">Never questioned this</span>
+        <span class="n-badge badge-no-brand">No brand</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MERGE ZONE ────────────────────────────────────────────────── -->
+  <div class="connector-zone" style="height:44px;display:flex;align-items:center;justify-content:center;">
+    <div class="merge-label">All 5 LPs merge into single email flow · lp_source token captured on opt-in</div>
+  </div>
+
+  <!-- ── TIER 3: EMAIL FLOW ────────────────────────────────────────── -->
+  <div class="tier">
+    <div class="tier-header">
+      <span class="tier-label">Email Flow — Single Shared Sequence</span>
+      <div class="tier-rule"></div>
+      <span class="tier-badge">Token personalisation on Email 1 · Emails 2–5 identical</span>
+    </div>
+    <div class="nodes-row" id="emails-row">
+      <div class="node node-email" id="email1" style="width:168px" onclick="openPanel('email1')">
+        <span class="n-title">Email 1 · Day 0</span>
+        <span class="n-sub">Bioavailability problem</span>
+        <span class="n-badge badge-no-brand">No brand</span>
+        <span class="n-badge badge-token">Token</span>
+      </div>
+      <div class="node node-email" id="email2" style="width:168px" onclick="openPanel('email2')">
+        <span class="n-title">Email 2 · Day 2</span>
+        <span class="n-sub">Liposomal mechanism</span>
+        <span class="n-badge badge-no-brand">No brand</span>
+      </div>
+      <div class="node node-email" id="email3" style="width:168px" onclick="openPanel('email3')">
+        <span class="n-title">Email 3 · Day 4</span>
+        <span class="n-sub">Clinical study + reveal setup</span>
+        <span class="n-badge badge-no-brand">No brand</span>
+      </div>
+      <div class="node node-email" id="email4" style="width:168px" onclick="openPanel('email4')">
+        <span class="n-title">Email 4 · Day 6</span>
+        <span class="n-sub">Brand reveal</span>
+        <span class="n-badge badge-brand">Cymbiotika named</span>
+      </div>
+      <div class="node node-email" id="email5" style="width:168px" onclick="openPanel('email5')">
+        <span class="n-title">Email 5 · Day 9</span>
+        <span class="n-sub">Four bestsellers · hard sell</span>
+        <span class="n-badge badge-convert">Conversion</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="flow-arrow">↓</span>
+
+  <!-- ── TIER 4: EMAIL LPs ─────────────────────────────────────────── -->
+  <div class="tier">
+    <div class="tier-header">
+      <span class="tier-label">Email Landing Pages — One Per Email CTA</span>
+      <div class="tier-rule"></div>
+      <span class="tier-badge">Warm traffic · Already opted in · Reading mode</span>
+    </div>
+    <div class="nodes-row" id="elps-row">
+      <div class="node node-elp" id="elp1" style="width:172px" onclick="openPanel('elp1')">
+        <span class="n-title">ELP 1</span>
+        <span class="n-sub">Full absorption breakdown</span>
+        <span class="n-badge badge-no-brand">No brand · depth</span>
+      </div>
+      <div class="node node-elp" id="elp2" style="width:172px" onclick="openPanel('elp2')">
+        <span class="n-title">ELP 2</span>
+        <span class="n-sub">Two lines. One question.</span>
+        <span class="n-badge badge-no-brand">No brand · graph</span>
+      </div>
+      <div class="node node-elp" id="elp3" style="width:172px" onclick="openPanel('elp3')">
+        <span class="n-title">ELP 3</span>
+        <span class="n-sub">Clinical evidence reference</span>
+        <span class="n-badge badge-no-brand">No brand · evidence</span>
+      </div>
+      <div class="node node-elp" id="elp4" style="width:172px" onclick="openPanel('elp4')">
+        <span class="n-title">ELP 4</span>
+        <span class="n-sub">Cymbiotika bridge page</span>
+        <span class="n-badge badge-brand">Fully branded · quiz CTA</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="flow-arrow">↓</span>
+
+  <!-- ── TIER 5: CONVERSION ────────────────────────────────────────── -->
+  <div class="tier">
+    <div class="tier-header">
+      <span class="tier-label">Conversion Destinations</span>
+      <div class="tier-rule"></div>
+    </div>
+    <div class="nodes-row">
+      <div class="node node-end" style="width:200px" onclick="openPanel('quiz')">
+        <span class="n-title">Protocol Quiz</span>
+        <span class="n-sub">Goal-matched · 90 seconds</span>
+        <span class="n-badge badge-convert">Post-purchase flow →</span>
+      </div>
+      <div class="product-group" style="flex:1;max-width:620px">
+        <div class="node node-product" style="width:136px;border-left:3px solid #005E62" onclick="openPanel('glut')">
+          <span class="n-title">Glutathione</span>
+          <span class="n-sub">3× AUC · Detox · Skin</span>
+        </div>
+        <div class="node node-product" style="width:136px;border-left:3px solid #8A9E6E" onclick="openPanel('mag')">
+          <span class="n-title">Magnesium</span>
+          <span class="n-sub">Day 3/7/14 · Sleep · Stress</span>
+        </div>
+        <div class="node node-product" style="width:136px;border-left:3px solid #C9612E" onclick="openPanel('vitc')">
+          <span class="n-title">Vitamin C</span>
+          <span class="n-sub">Liposomal base · Immunity</span>
+        </div>
+        <div class="node node-product" style="width:136px;border-left:3px solid #B8922A" onclick="openPanel('d3')">
+          <span class="n-title">D3 + K2 + CoQ10</span>
+          <span class="n-sub">~2× AUC · Bones · Cardio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── OVERLAY ──────────────────────────────────────────────────── -->
+<div id="panel-overlay" onclick="closePanel()"></div>
+
+<!-- ── DETAIL PANEL ─────────────────────────────────────────────── -->
+<div id="detail-panel">
+  <div class="panel-header">
+    <div class="panel-header-left">
+      <div class="panel-type-label" id="panel-type"></div>
+      <div class="panel-title" id="panel-title"></div>
+    </div>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const DATA = {
+
+  a1: {
+    type: 'TOF Ad · Pillar 1 — Hook-first',
+    title: '#1 — The 20% Ad',
+    sections: [
+      { label: 'Angle', text: 'Financial betrayal. Most supplements have low absorption → wasted money. Opens on a generic vitamin bottle.' },
+      { label: 'Core hook', text: '"Your body absorbs ~20% of this. The rest? Your body disposes."' },
+      { label: 'Open loop CTA', text: '"Why does the delivery system matter? →"' },
+      { label: 'Format', text: 'Reels/TikTok, 6-sec pre-roll · Meta video, YouTube pre-roll' },
+      { label: 'Key new variations', items: [
+        '<strong>D — Waste Reframe:</strong> "80% of your supplement never makes it to your cells. That\'s not a health routine. That\'s biology working against you."',
+        '<strong>E — Specificity Hook:</strong> "You take it every morning. Your body uses a fraction of it. The gap between what you take and what you absorb is the whole problem."'
+      ]},
+      { label: 'Routes to', text: 'LP 1 — You\'re Wasting Most of What You Pay For', pill: 'lp1' },
+      { label: 'LP source token', code: 'lp_source = "absorption_gap"' },
+    ]
+  },
+
+  a7: {
+    type: 'TOF Ad · Pillar 2 — Education-adjacent Disruption',
+    title: '#7 — The Industry\'s Dirty Math',
+    sections: [
+      { label: 'Angle', text: 'Financial + biological inefficiency. Makes the consumer feel cheated. Motion graphic showing the math.' },
+      { label: 'Core hook', text: '"You take 500mg → stomach → 20–30% absorbed → ~100–150mg reaches you. Where did the rest go?"' },
+      { label: 'Open loop CTA', text: '"Is that the deal you agreed to?"' },
+      { label: 'Format', text: 'Reels, TikTok, Meta video' },
+      { label: 'Key new variation', items: [
+        '<strong>D — The Receipt:</strong> "The label tells you what\'s in it. Not what you actually get. 500mg in. ~100mg absorbed. The rest never makes it."'
+      ]},
+      { label: 'Routes to', text: 'LP 1 — You\'re Wasting Most of What You Pay For', pill: 'lp1' },
+      { label: 'LP source token', code: 'lp_source = "absorption_gap"' },
+    ]
+  },
+
+  a3: {
+    type: 'TOF Ad · Pillar 1 — Hook-first',
+    title: '#3 — You\'ve Been Paying for This',
+    sections: [
+      { label: 'Angle', text: 'Capsules fail before they can deliver. Macro shot of a capsule dissolving in stomach acid.' },
+      { label: 'Core hook', text: '"A capsule has to survive your stomach to reach your bloodstream. Most don\'t make it."' },
+      { label: 'Open loop CTA', text: '"Learn what actually works →"' },
+      { label: 'Format', text: 'Meta video, YouTube pre-roll' },
+      { label: 'Key new variation', items: [
+        '<strong>D — Survival Rate:</strong> "Stomach acid is not kind. What you take and what you absorb are very different numbers."'
+      ]},
+      { label: 'Routes to', text: 'LP 2 — The Delivery Format Is the Problem', pill: 'lp2' },
+      { label: 'LP source token', code: 'lp_source = "format_problem"' },
+    ]
+  },
+
+  a6: {
+    type: 'TOF Ad · Pillar 2 — Education-adjacent Disruption',
+    title: '#6 — Stop Using Yesterday\'s Delivery Systems',
+    sections: [
+      { label: 'Angle', text: 'Technology upgrade frame. You\'ve upgraded everything else in your life — why not this?' },
+      { label: 'Core hook', text: '"The supplement capsule was invented in 1833. Your supplements are older than the light bulb."' },
+      { label: 'Key new variations', items: [
+        '<strong>D — The Gap:</strong> "Most formulas are built around what\'s cheap to produce, not what\'s designed to absorb."',
+        '<strong>E — Cymbiotika-Aligned (⚠ review before use):</strong> "Modern health requires modern delivery. Bioavailability > tradition." — This variation introduces brand-adjacent language at the ad level. Recommend hold for MOF until creative strategy confirms it clears TOF no-brand rules.'
+      ]},
+      { label: 'Routes to', text: 'LP 2 — The Delivery Format Is the Problem', pill: 'lp2' },
+      { label: 'LP source token', code: 'lp_source = "format_problem"' },
+      { label: '⚠ Flag', text: 'Variation E (Cymbiotika-Aligned) requires creative strategy sign-off before running as a TOF ad. Recommended hold for MOF use.', alert: true },
+    ]
+  },
+
+  a2: {
+    type: 'TOF Ad · Pillar 1 — Hook-first',
+    title: '#2 — Why Does Your Supplement Cost What It Does?',
+    sections: [
+      { label: 'Angle', text: 'Price reframe. Rapid-fire cuts: Branding? Markup? Fillers? Or actual delivery into your cells?' },
+      { label: 'Core hook', text: '"The answer isn\'t what most people think."' },
+      { label: 'Open loop CTA', text: '"The answer changes everything."' },
+      { label: 'Format', text: 'TikTok, 8-sec pre-roll' },
+      { label: 'Key new variation', items: [
+        '<strong>D — The Real Differentiator:</strong> "The difference between supplements isn\'t on the label. It\'s in how — and whether — they actually get absorbed."'
+      ]},
+      { label: 'Routes to', text: 'LP 3 — The Science of How Absorption Works', pill: 'lp3' },
+      { label: 'LP source token', code: 'lp_source = "price_gap"' },
+    ]
+  },
+
+  a4: {
+    type: 'TOF Ad · Pillar 2 — Education-adjacent Disruption',
+    title: '#4 — Biology Class You Never Had',
+    sections: [
+      { label: 'Angle', text: 'Pure education. Animated explainer of the gut barrier. Gary Brecka-led or VO.' },
+      { label: 'Core hook', text: '"Your small intestine has a wall. Nutrients have to pass through it. A capsule breaks down before it ever reaches that barrier."' },
+      { label: 'Open loop CTA', text: '"So what actually crosses the wall? →"' },
+      { label: 'Format', text: 'Meta video, YouTube' },
+      { label: 'Key new variation', items: [
+        '<strong>D — The Wall:</strong> "There\'s a wall between your supplement and your cells. Most brands never mention it. Fewer have solved it." — Note: "Fewer have solved it" edges toward a competitive claim. Confirm this framing clears TOF rules before running.'
+      ]},
+      { label: 'Routes to', text: 'LP 3 — The Science of How Absorption Works', pill: 'lp3' },
+      { label: 'LP source token', code: 'lp_source = "delivery_science"' },
+      { label: '⚠ Production note', text: 'Concept #4 tagged for Gary Brecka. Confirm availability and brief alignment before going to production.', alert: true },
+    ]
+  },
+
+  a5: {
+    type: 'TOF Ad · Pillar 2 — Education-adjacent Disruption',
+    title: '#5 — What 3× Absorption Looks Like',
+    sections: [
+      { label: 'Angle', text: 'Visual proof. A blood concentration curve — two lines, same ingredient, different delivery system.' },
+      { label: 'Core hook', text: '"This is what the difference between delivery systems looks like in your blood. Which line are you paying for?"' },
+      { label: 'Format', text: 'Static infographic, Pinterest, Meta' },
+      { label: 'Key new variation', items: [
+        '<strong>D — The Invisible Difference:</strong> "Two supplements. Same label. Very different graphs. The ingredient is identical. The delivery isn\'t. One peaks 3× higher." — This variation explicitly names the 3× figure in the ad. The LP and email LPs must show the graph without adding a 3× label before legal review.'
+      ]},
+      { label: 'Routes to', text: 'LP 3 — The Science of How Absorption Works', pill: 'lp3' },
+      { label: 'LP source token', code: 'lp_source = "delivery_science"' },
+      { label: '⚠ Legal note', text: 'Variation D names the 3× figure explicitly in the ad. All downstream pages (LP 3, ELP 2, ELP 3) must show the blood concentration graph without a 3× callout label pending legal review. The visual gap communicates the differential.', alert: true },
+    ]
+  },
+
+  a9: {
+    type: 'TOF Ad · Pillar 3 — Skeptic → Curious',
+    title: '#9 — Same Promise. Different Reality.',
+    sections: [
+      { label: 'Renamed from', text: '"Same Promise. Better Ingredients." — The rename broadens from ingredient-quality-only to the full gap: ingredients + delivery + absorption + outcome.' },
+      { label: 'Angle', text: 'Identical health claims at two price points. "Same claim. Not the same ingredients."' },
+      { label: 'Core motion typography', text: 'Frame 1: Supports immune health — Standard formula / Frame 2: Supports immune health — Advanced delivery / Frame 3: Same claim. / Frame 4: Not the same ingredients. / Frame 5: One brand is betting you won\'t ask why.' },
+      { label: 'Key new variation', items: [
+        '<strong>D — The Fine Print:</strong> "The label says the same thing. The formula doesn\'t. Same health claim, different sourcing, different bioavailability, different outcome."'
+      ]},
+      { label: 'Routes to', text: 'LP 4 — Why the Price Difference Is Real', pill: 'lp4' },
+      { label: 'LP source token', code: 'lp_source = "price_gap"' },
+    ]
+  },
+
+  a10: {
+    type: 'TOF Ad · Pillar 3 — Skeptic → Curious',
+    title: '#10 — Same Promise. 3× the Absorption.',
+    sections: [
+      { label: 'Angle', text: 'Identical claims — absorption is the real differentiator. Same visual structure as #9 but resolves to absorption, not ingredients.' },
+      { label: 'Core motion typography', text: 'Same claim → Not the same absorption → One of these actually gets into your bloodstream → Which one are you taking?' },
+      { label: 'Key new variation', items: [
+        '<strong>D — The Quiet Differentiator:</strong> "No one talks about this part. Two products. Same active ingredient. One absorbs 3× more efficiently. That\'s the whole story." — Names 3× explicitly in the ad.'
+      ]},
+      { label: 'Routes to', text: 'LP 4 — Why the Price Difference Is Real', pill: 'lp4' },
+      { label: 'LP source token', code: 'lp_source = "price_gap"' },
+      { label: '⚠ Legal note', text: 'Variation D names 3× in the ad. LP 4 must use the AUC bar chart without a 3× label pending legal review.', alert: true },
+    ]
+  },
+
+  a8: {
+    type: 'TOF Ad · Pillar 3 — Skeptic → Curious',
+    title: '#8 — I Used to Think All Supplements Were the Same',
+    sections: [
+      { label: 'Angle', text: 'Personal realization. UGC-style, no product visible. Relatable and non-salesy.' },
+      { label: 'Core arc', text: '"I took the same ones for 3 years… then someone showed me an absorption chart… I realized I\'d been wasting most of what I was paying for."' },
+      { label: 'Key new variation', items: [
+        '<strong>C — Before/After Realization:</strong> "Before: I thought more milligrams = better. After: I learned milligrams don\'t matter if they\'re not delivered. The switch wasn\'t a brand. It was an understanding." — This line governs the tone of LP 5 and all of ELP 1–4.'
+      ]},
+      { label: 'Routes to', text: 'LP 5 — You\'ve Never Questioned What You\'re Taking', pill: 'lp5' },
+      { label: 'LP source token', code: 'lp_source = "loyalty_question"' },
+    ]
+  },
+
+  a11: {
+    type: 'TOF Ad · Pillar 3 — Skeptic → Curious',
+    title: '#11 — What Does "Clinically Tested" Actually Mean?',
+    sections: [
+      { label: 'Angle', text: 'Break trust in vague claims. Most brands test a generic ingredient, not their finished formula.' },
+      { label: 'Core hook', text: '"There\'s a big difference between testing an ingredient… and testing what people actually take."' },
+      { label: 'Key new variation', items: [
+        '<strong>C — The Loophole:</strong> "\\"Clinically tested\\" is one of the least regulated phrases in health. It can mean almost anything. Or nothing. Here\'s what to actually look for." — Most aggressive variation. Consumers from this variation arrive on LP 5 most guarded.'
+      ]},
+      { label: 'Routes to', text: 'LP 5 — You\'ve Never Questioned What You\'re Taking', pill: 'lp5' },
+      { label: 'LP source token', code: 'lp_source = "loyalty_question"' },
+    ]
+  },
+
+  a12: {
+    type: 'TOF Ad · Pillar 3 — Skeptic → Curious',
+    title: '#12 — The Supplement You\'ve Been Loyal To',
+    sections: [
+      { label: 'Angle', text: 'Challenge brand loyalty. Direct address. "Loyalty is only as good as the evidence behind it."' },
+      { label: 'Core hook', text: '"You\'ve been taking the same supplement for years. But you\'ve never seen its absorption data. Neither have I. Neither has the brand."' },
+      { label: 'Key new variation', items: [
+        '<strong>D — The Habit Trap:</strong> "The hardest supplement to quit is the one that never worked. Habits feel like evidence. They\'re not." — Sharpest loyalty challenge in the entire set. Consumers from this variation arrive on LP 5 most defensive. LP 5 must open with maximum warmth.'
+      ]},
+      { label: 'Routes to', text: 'LP 5 — You\'ve Never Questioned What You\'re Taking', pill: 'lp5' },
+      { label: 'LP source token', code: 'lp_source = "loyalty_question"' },
+    ]
+  },
+
+  lp1: {
+    type: 'TOF Landing Page · LP 1 of 5',
+    title: 'You\'re Wasting Most of What You Pay For',
+    sections: [
+      { label: 'Ads routing here', items: ['#1 — The 20% Ad', '#7 — The Industry\'s Dirty Math'] },
+      { label: 'Consumer state', text: 'Financially activated. A number stopped them. They are questioning whether their spending has been working, not shopping for a new supplement.' },
+      { label: 'Page job', text: 'Validate the financial frustration. Explain the absorption mechanism. Introduce liposomal delivery as a concept. Earn the email address.' },
+      { label: 'Page arc', items: [
+        'Section 1: Hero — confirm the problem (20% stat or dirty math)',
+        'Section 2: Why this happens — the capsule\'s journey, stomach acid, intestinal wall',
+        'Section 3: What the absorption gap costs — CRN spend data, 2-year arithmetic',
+        'Section 4: Introduce the variable — liposomal delivery concept, no brand',
+        'Section 5: Visual proof — blood concentration graph (relabelled, no 3× label)',
+        'Section 6: Email CTA — "Get the full absorption breakdown"'
+      ]},
+      { label: 'Email CTA', text: '"Get the full absorption breakdown →"' },
+      { label: 'Klaviyo token', code: 'lp_source = "absorption_gap"' },
+      { label: 'Rules', items: [
+        'No Cymbiotika name anywhere',
+        'No product shown',
+        'No pricing',
+        'No buy CTA',
+        'Graph labelled "Advanced delivery" / "Standard delivery" — no 3× callout pending legal review'
+      ]},
+    ]
+  },
+
+  lp2: {
+    type: 'TOF Landing Page · LP 2 of 5',
+    title: 'The Delivery Format Is the Problem',
+    sections: [
+      { label: 'Ads routing here', items: ['#3 — You\'ve Been Paying for This', '#6 — Stop Using Yesterday\'s Delivery Systems'] },
+      { label: 'Consumer state', text: 'Format-curious. They stopped on a visual of a dissolving capsule or the 1833 technology frame. They want to understand the format failure.' },
+      { label: 'Page job', text: 'Confirm the format is the villain. Explain why at a biological level. Introduce liposomal delivery as the modern alternative. Earn the email.' },
+      { label: 'Page arc', items: [
+        'Section 1: Hero — capsule as the specific failure point',
+        'Section 2: Technology gap — 1833 patent, production cost vs. absorption design (The Gap)',
+        'Section 3: What crosses the barrier — liposomal mechanism',
+        'Section 4: Side-by-side absorption illustration',
+        'Section 5: Format is the most important thing on the label',
+        'Section 6: Email CTA — "See the science behind modern delivery"'
+      ]},
+      { label: 'Email CTA', text: '"Show me the science →"' },
+      { label: 'Klaviyo token', code: 'lp_source = "format_problem"' },
+      { label: '⚠ Creative flag', text: 'Concept 6 Variation E (Cymbiotika-Aligned) must not appear on this LP. It introduces brand-adjacent language that violates TOF no-brand rules.', alert: true },
+    ]
+  },
+
+  lp3: {
+    type: 'TOF Landing Page · LP 3 of 5',
+    title: 'The Science of How Absorption Actually Works',
+    sections: [
+      { label: 'Ads routing here', items: ['#2 — Cost Question', '#4 — Biology Class You Never Had', '#5 — What 3× Absorption Looks Like'] },
+      { label: 'Consumer state', text: 'Intellectually curious. Most analytically engaged LP audience. They clicked for information, not validation. The Invisible Difference variation means some consumers are already expecting a 3× figure.' },
+      { label: 'Page job', text: 'Deliver the mechanism in full. The gut barrier, capsule failure, liposomal solution, blood concentration data. Reward analytical curiosity with genuine depth.' },
+      { label: 'Page arc', items: [
+        'Section 1: Hero — gut barrier as the opening frame',
+        'Section 2: The capsule\'s journey — step by step, more scientific detail than LP 1/2',
+        'Section 3: How liposomal delivery works — full phospholipid bilayer mechanism',
+        'Section 4: Blood concentration curve — Figure 1 relabelled, error bars included',
+        'Section 5: The price answer — for consumers from #2',
+        'Section 6: Email CTA — "Get the clinical data"'
+      ]},
+      { label: 'Email CTA', text: '"Send me the study →"' },
+      { label: 'Klaviyo token', code: 'lp_source = "delivery_science"' },
+      { label: '⚠ 3× handling', text: 'The Invisible Difference variation (#5D) names 3× in the ad. Show the graph without a 3× callout label — the visual gap communicates the differential. Legal must confirm specific multiplier language before it appears on page.', alert: true },
+    ]
+  },
+
+  lp4: {
+    type: 'TOF Landing Page · LP 4 of 5',
+    title: 'Why the Price Difference Is Real',
+    sections: [
+      { label: 'Ads routing here', items: ['#9 — Same Promise. Different Reality.', '#10 — Same Promise. 3× the Absorption.'] },
+      { label: 'Consumer state', text: 'Value evaluator. Saw the same claim at two price points. Ready to be convinced — or to confirm scepticism.' },
+      { label: 'Key change from previous version', text: 'Concept 9 renamed from "Better Ingredients" to "Different Reality." The page arc now covers the full reality gap as one cohesive argument: ingredient form + delivery system + absorption + cost-per-absorbed-dose. Not two separate differentiators.' },
+      { label: 'Page arc', items: [
+        'Section 1: Hero — acknowledge the comparison directly',
+        'Section 2: The five components of the different reality (structured breakdown)',
+        'Section 3: Ingredient layer — magnesium oxide vs glycinate, D3 vs D2 with molecules named',
+        'Section 4: Absorption layer — AUC bar chart (D3 study, page 5 of Clinical Study Outcome deck)',
+        'Section 5: Real cost calculation — cost per absorbed dose reframe',
+        'Section 6: Email CTA — "See the full breakdown"'
+      ]},
+      { label: 'Email CTA', text: '"Send me the breakdown →"' },
+      { label: 'Klaviyo token', code: 'lp_source = "price_gap"' },
+      { label: '⚠ Legal / clinical', text: 'AUC bar chart must be relabelled "Advanced delivery" / "Standard delivery" with no specific multiplier label. Cost-per-absorbed-dose arithmetic must be verified with the science team before publishing.', alert: true },
+    ]
+  },
+
+  lp5: {
+    type: 'TOF Landing Page · LP 5 of 5',
+    title: 'You\'ve Never Questioned What You\'re Taking — But You Should',
+    sections: [
+      { label: 'Ads routing here', items: ['#8 — UGC Skeptic', '#11 — What Does "Clinically Tested" Mean?', '#12 — The Supplement You\'ve Been Loyal To'] },
+      { label: 'Consumer state', text: 'Most psychologically defended. Established routine. Resentful of the implication they might have been wrong. Habit Trap and Loophole variations make them most guarded on arrival.' },
+      { label: 'Governing principle', text: 'Validate before you challenge. The page must be noticeably warmer than the ads. "The switch wasn\'t a brand. It was an understanding." (Concept 8C) governs the entire tone.' },
+      { label: 'Page arc', items: [
+        'Section 1: Hero — validate the loyalty first, no challenge yet',
+        'Section 2: Evidence gap — what "clinically tested" almost always means',
+        'Section 3: Gold standard proof — 6-element framework + Day 3/7/14 Magnesium outcomes',
+        'Section 4: Personal story — Before/After Realization arc, not a testimonial',
+        'Section 5: Loyalty reframe — loyalty backed by evidence is stronger, not less loyal',
+        'Section 6: Email CTA — "See what real evidence looks like"'
+      ]},
+      { label: 'Email CTA', text: '"Show me the evidence →"' },
+      { label: 'Klaviyo token', code: 'lp_source = "loyalty_question"' },
+      { label: '⚠ Tonal note', text: 'Habit Trap consumers (#12D) are the most defensive in the entire funnel. If the LP opening matches the ad\'s aggressive tone, they leave. Open warm, earn trust, then introduce the doubt.', alert: true },
+    ]
+  },
+
+  email1: {
+    type: 'Email 1 of 5 · Day 0',
+    title: 'The thing your supplement label doesn\'t tell you',
+    sections: [
+      { label: 'Subject lines', items: [
+        'A: The thing your supplement label doesn\'t tell you',
+        'B: You\'re absorbing about 20% of what you pay for',
+        'C: Here\'s the biology your supplement brand never explained'
+      ]},
+      { label: 'Preview text', text: 'Most supplements work on the label. Fewer work in your body. Here\'s why — and what actually changes it.' },
+      { label: 'Brand presence', text: 'None. Sender should be an editorial persona or named person, not the Cymbiotika brand.' },
+      { label: 'Token block', text: 'Single conditional opening paragraph based on lp_source profile property. Five variations + generic fallback.' },
+      { label: 'Content arc', items: [
+        'Token personalised opening → acknowledges specific LP entry point',
+        'Bioavailability problem stated fully — stomach acid, intestinal wall, dissolution',
+        'Financial reframe — CRN $50–100/month × 20% absorption = effective value',
+        'Open loop: "Tomorrow I\'ll show you what a delivery system built around the body\'s own absorption biology looks like."'
+      ]},
+      { label: 'Klaviyo setup', code: `{% if person.lp_source == "absorption_gap" %}
+  You just learned that most supplements are absorbed
+  at around 20% efficiency. Here is the full picture...
+{% elif person.lp_source == "format_problem" %}
+  You just saw why the capsule format fails before it
+  reaches your bloodstream...
+{% elif person.lp_source == "delivery_science" %}
+  You just saw a graph showing two very different
+  absorption curves for the same nutrient...
+{% elif person.lp_source == "price_gap" %}
+  You just saw the same health claim at two different
+  price points and asked why...
+{% elif person.lp_source == "loyalty_question" %}
+  You just questioned whether the supplement you've
+  been loyal to has ever been properly tested...
+{% else %}
+  You opted in because something about supplement
+  absorption didn't add up. Here is the full picture.
+{% endif %}` },
+      { label: 'UTM capture', text: 'Capture utm_content (or utm_source — choose one, apply consistently) from LP opt-in form. Store as Klaviyo profile property lp_source.' },
+      { label: 'CTA', text: '"Read the full absorption breakdown →" → links to ELP 1' },
+    ]
+  },
+
+  email2: {
+    type: 'Email 2 of 5 · Day 2',
+    title: 'What liposomal delivery actually is',
+    sections: [
+      { label: 'Subject lines', items: [
+        'A: What liposomal delivery actually is',
+        'B: Your cell membranes and your supplements have more in common than you think',
+        'C: The delivery system that was built around your body\'s own biology'
+      ]},
+      { label: 'Preview text', text: 'There\'s a way to get a nutrient past your stomach intact. It involves the same material your cells are made of.' },
+      { label: 'Brand presence', text: 'None. Liposomal delivery presented as a category concept, not a brand feature.' },
+      { label: 'Content arc', items: [
+        'Thread pickup: "Yesterday I explained why most supplements don\'t make it through. Today — what does."',
+        'Your cell membranes are made of phospholipids',
+        'What a liposome is — bilayer structure, hydrophilic heads, hydrophobic tails, aqueous core',
+        'Why it survives stomach acid and crosses the intestinal wall via endocytosis',
+        'Graph teased: "What this looks like in blood is measurable. Tomorrow I\'ll show you the data."',
+        'Open loop: "A registered study. Finished formula. Real people. The results are significant."'
+      ]},
+      { label: 'CTA', text: '"See the absorption graph →" → links to ELP 2' },
+    ]
+  },
+
+  email3: {
+    type: 'Email 3 of 5 · Day 4',
+    title: 'The study. The data. What it actually shows.',
+    sections: [
+      { label: 'Subject lines', items: [
+        'A: The study. The data. What it shows.',
+        'B: A finished-formula clinical study. Here\'s what it found.',
+        'C: Only one supplement brand ran this study. Tomorrow I\'ll tell you who. (⭐ strong open-rate driver)'
+      ]},
+      { label: 'Brand presence', text: 'Brand not named. Described as "a supplement brand." The brand reveal is the hook that powers Email 4\'s open rate — withhold the name.' },
+      { label: 'Content arc', items: [
+        'Thread pickup: "Here is the study."',
+        '6-element gold standard framework: Randomized · Double-blind · Crossover · Pharmacokinetic · Finished formula · Registered',
+        'Glutathione results: ~3× absorption vs comparator, ~50% blood level increase single dose over baseline',
+        'D3 results: ~2× AUC, sustained at 48h while comparator returned to baseline',
+        'Magnesium Complex: 60 participants, 2 weeks — Day 3 energy/muscle (p<0.001), Day 7 sleep/mood/stress, Day 14 82% stress regulation',
+        'Reveal setup: "Only one supplement brand ran this study. On their own finished formula. Tomorrow I\'ll tell you who."'
+      ]},
+      { label: 'Data note', text: 'All figures from Clinical Study Outcome deck, Feb 2026. Science team must verify all values before sending.', alert: true },
+      { label: 'CTA', text: '"Read the full study breakdown →" → links to ELP 3' },
+    ]
+  },
+
+  email4: {
+    type: 'Email 4 of 5 · Day 6',
+    title: 'The brand that ran the study',
+    sections: [
+      { label: 'Subject lines', items: [
+        'A: The brand that ran the study',
+        'B: I said I\'d tell you who. Here it is.',
+        'C: Meet Cymbiotika — and why you\'ve already been learning about them'
+      ]},
+      { label: 'Brand presence', text: 'First mention of Cymbiotika by name. Introduced as the logical conclusion of the education arc — not a supplement brand, but the company that solved the delivery problem.' },
+      { label: 'Content arc', items: [
+        'One sentence reveal: "The company is Cymbiotika."',
+        'What Cymbiotika is — patented liposomal tech, registered finished-formula study, transparent formulas',
+        'Protocol concept — not individual products, a system matched to health goals',
+        'Quiz framing: "The quiz takes 90 seconds. It matches your goals to a protocol."'
+      ]},
+      { label: 'Sender note', text: 'Consider switching sender from the editorial persona (Emails 1–3) to a named Cymbiotika team member. Creates a natural handoff from educational voice to brand voice.' },
+      { label: 'Klaviyo event', code: 'Track "Clicked Quiz CTA — Email 4"\nTrigger 48h quiz-completion reminder if no purchase\nAll consumers receive Email 5 regardless of quiz status' },
+      { label: 'CTA', text: '"Find your protocol →" → links to ELP 4 (bridge page before quiz)' },
+    ]
+  },
+
+  email5: {
+    type: 'Email 5 of 5 · Day 9',
+    title: 'You know enough. Here\'s where to start.',
+    sections: [
+      { label: 'Subject lines', items: [
+        'A: You know enough. Here\'s where to start.',
+        'B: The four Cymbiotika products most people start with',
+        'C: This is what the delivery system actually looks like in a product'
+      ]},
+      { label: 'Strategy', text: 'Hard sell — confidence-driven, not discount-driven. Consumer already understands price/value. No urgency fabrication, no scarcity, no discount. Clarity and specificity are the conversion mechanism.' },
+      { label: 'Content arc', items: [
+        'Brief callback to education arc — 2–3 sentences maximum, not a recap',
+        '"Here is where most people start." — direct recommendation',
+        'Four product cards: Glutathione, Magnesium Complex, Vitamin C, D3 + K2',
+        'Each card: name → what it addresses → specific clinical data → CTA link to PDP',
+        'Quiz as secondary path — offered without pressure, not gated'
+      ]},
+      { label: 'UTM strings', code: `utm_source=email
+utm_medium=nurture
+utm_campaign=tof_flow
+utm_content=email5_glutathione
+utm_content=email5_magnesium
+utm_content=email5_vitaminc
+utm_content=email5_d3k2
+utm_content=email5_quiz` },
+      { label: 'Post-purchase suppression', code: 'IF "Placed Order" fires while in flow → EXIT flow\nEnter post-purchase / protocol onboarding flow' },
+      { label: '⚠ Vitamin C note', text: 'Registered study covers Glutathione and D3 only. Vitamin C card references the shared liposomal delivery base without claiming a specific absorption multiplier. Per Clinical Study Outcome deck guidelines — do not put 3× on a different product. Legal must confirm copy.', alert: true },
+    ]
+  },
+
+  elp1: {
+    type: 'Email Landing Page · ELP 1 of 4',
+    title: 'The Absorption Problem — In Full',
+    sections: [
+      { label: 'Triggered by', text: 'Email 1 CTA — "Read the full absorption breakdown →"' },
+      { label: 'Consumer state', text: 'Has read Email 1 in full. Clicked for more depth. In committed reading mode. Already opted in — this is not a conversion page, it\'s an education reward.' },
+      { label: 'Page job', text: 'Deliver the full version of what Email 1 introduced. More depth, not a new direction. Bioavailability problem, financial arithmetic extended. Builds anticipation for Email 2.' },
+      { label: 'Page arc', items: [
+        'Section 1: Hook — pick up Email 1\'s thread immediately',
+        'Section 2: Bioavailability explained in full — stomach pH 1.5–3.5, intestinal villi, passive diffusion vs active transport',
+        'Section 3: Financial arithmetic extended — CRN data, 2-year calculation, apply to personal routine',
+        'Section 4: Forward CTA — not a new opt-in, anticipation for Email 2. "Tomorrow covers the solution — at the cellular level."'
+      ]},
+      { label: 'What this page is NOT', text: 'Not an opt-in page (consumer already subscribed). Not a liposomal introduction (that is Email 2). Not a brand page. Not a product page.', alert: true },
+      { label: 'Forward CTA', text: '"Email 2 arrives tomorrow — here\'s a preview of what it covers."' },
+    ]
+  },
+
+  elp2: {
+    type: 'Email Landing Page · ELP 2 of 4',
+    title: 'Two Lines. One Question.',
+    sections: [
+      { label: 'Triggered by', text: 'Email 2 CTA — "See the absorption graph →"' },
+      { label: 'Consumer state', text: 'Has read Email 2 — understands the liposomal mechanism. Email 2 teased the graph. They clicked because they want to see it. Primed: mechanism explained, graph is the payoff.' },
+      { label: 'Page job', text: 'Show the graph. Explain what it measures, what the two lines represent, what created the gap. Short, precise, visually driven.' },
+      { label: 'Page arc', items: [
+        'Section 1: Setup — 3–5 sentences establishing what the graph measures before it appears',
+        'Section 2: Graph — Figure 1, Clinical Study Outcome deck, relabelled "Advanced delivery" / "Standard delivery." Full-content-width.',
+        'Section 3: Explanation — what the Y-axis measures, why grey peaks lower, why teal peaks higher and sustains'
+      ]},
+      { label: 'Graph specification', text: 'Source: Figure 1, Clinical Study Outcome deck (Comparative absorption of Glutathione). Relabel: "Advanced delivery" (teal, peaks ~0.8 ng/mL at 8h) and "Standard delivery" (grey, peaks ~0.35 ng/mL at 4h). Do NOT add a 3× callout. Include source note. Render as SVG or chart component — not a static image.', alert: true },
+      { label: 'Forward CTA', text: '"Tomorrow\'s email covers the clinical study behind this graph in full." — Plain text, no button needed.' },
+    ]
+  },
+
+  elp3: {
+    type: 'Email Landing Page · ELP 3 of 4',
+    title: 'The Clinical Evidence',
+    sections: [
+      { label: 'Triggered by', text: 'Email 3 CTA — "Read the full study →"' },
+      { label: 'Consumer state', text: 'Most analytically engaged consumer in the entire funnel. Clicked because Email 3\'s summary wasn\'t enough. Wants the full picture. Will use this as a reference document to evaluate Cymbiotika when the brand is introduced in Email 4.' },
+      { label: 'Page job', text: 'Present the complete clinical evidence as a structured reference document. Most substantial email LP in the flow. Accurate, well-sourced, detailed.' },
+      { label: 'Page arc', items: [
+        'Section 1: Why this study is different — finished formula vs ingredient-level testing',
+        'Section 2: Study design — 6-element framework, each defined + significance explained',
+        'Section 3: Three formula results — Glutathione (3×, 50% blood increase), D3 (~2× AUC, sustained 48h), Magnesium Complex (Day 3/7/14 timeline)',
+        'Section 4: What this means — the consumer\'s new evaluation standard',
+        'Section 5: Brand reveal setup — "Only one supplement brand ran this study. Tomorrow\'s email names them."'
+      ]},
+      { label: 'Clinical data', items: [
+        'Glutathione: ~3× absorption vs comparator; ~50% blood level increase single dose over baseline',
+        'D3: ~2× AUC (~200 vs ~105 ng.h/mL); sustained at 48h, comparator at near-baseline',
+        'Magnesium Complex: 60 participants, 2 weeks; Day 3 p<0.001 energy/muscle; Day 7 sleep/mood/stress; Day 14: 82% stress regulation, 78% mood/relaxation'
+      ]},
+      { label: '⚠ Verify all figures', text: 'All clinical values are from Clinical Study Outcome deck, Feb 2026. Science team and legal must review every figure before this page goes live.', alert: true },
+      { label: 'Forward CTA', text: '"Only one supplement brand ran this study. Tomorrow\'s email names them." — Display type, teal, maximum white space. High-contrast. No competing elements.' },
+    ]
+  },
+
+  elp4: {
+    type: 'Email Landing Page · ELP 4 of 4',
+    title: 'You\'ve Learned Enough to Start',
+    sections: [
+      { label: 'Triggered by', text: 'Email 4 CTA — "Find your protocol →"' },
+      { label: 'Consumer state', text: 'Highest-stakes page in the email LP set. Consumer just had the brand revealed. They clicked "Find your protocol" — they are ready to engage. Most educated prospect Cymbiotika has ever had: understands liposomal delivery, has seen the blood graph, has read the study results, knows the brand.' },
+      { label: 'Page job', text: 'Bridge the education arc to the protocol decision. Restate Cymbiotika\'s positioning, remind of the evidence they\'ve seen, route to the quiz. No new education — clean handoff.' },
+      { label: 'Why this page exists', text: 'Without this bridge, clicking "Find your protocol" in Email 4 drops the consumer directly into the quiz — a jarring jump that loses the contextual momentum of four emails. This page reframes the quiz as the practical application of the education arc, not a sales funnel entry.' },
+      { label: 'Page arc', items: [
+        'Section 1: The payoff — one paragraph acknowledging the journey without recapping it',
+        'Section 2: Three proof points — each connects directly to a specific email the consumer received',
+        'Section 3: What a protocol is — why the quiz exists, 90 seconds, no commitment',
+        'Section 4: Quiz CTA — large amber button, reassurance copy below: "You are not being asked to buy anything yet."'
+      ]},
+      { label: 'Three proof points', items: [
+        'Delivery system: "Patented liposomal technology — the mechanism Email 2 covered."',
+        'Clinical study: "Registered finished-formula trial — the data Email 3 walked you through."',
+        'Transparency: "No proprietary blends. Transparent ingredient forms. Sourcing you can verify."'
+      ]},
+      { label: 'Quiz CTA spec', code: `Headline: "Find the protocol matched to your goals."
+Subhead: "90 seconds. No commitment."
+Button: "Start the quiz →" [amber, large, centered]
+Reassurance: "You are not being asked to buy anything yet."
+
+UTM: utm_source=email&utm_medium=nurture
+      &utm_campaign=tof_flow&utm_content=elp4_quiz
+Klaviyo event: "Started Quiz — ELP 4"` },
+      { label: 'Design note', text: 'First fully branded page in the funnel. Cymbiotika brand colours active. No hero product imagery — still about the education payoff, not product showcase. Premium, spacious, warm.' },
+    ]
+  },
+
+  quiz: {
+    type: 'Conversion Destination',
+    title: 'Protocol Quiz',
+    sections: [
+      { label: 'Triggered by', text: 'ELP 4 quiz CTA, Email 4 quiz CTA, Email 5 secondary quiz path' },
+      { label: 'Purpose', text: '90-second goal-matching quiz. Returns a personalised protocol recommendation — not a single product, a system. Inputs: health goals (sleep, energy, immunity, cognitive function, stress, skin health). Output: 2–4 product protocol.' },
+      { label: 'Traffic note', text: 'All consumers entering from the email flow are warm and educated — they have read 4+ emails about the delivery mechanism and clinical evidence. The quiz should not re-explain liposomal delivery at this stage.' },
+      { label: 'Post-quiz flow', text: 'Quiz completion → protocol recommendation page → product pages → post-purchase/protocol onboarding flow.' },
+      { label: 'Suppression rule', code: 'IF "Placed Order" fires while consumer is in TOF email flow\n→ EXIT email flow immediately\n→ Enter post-purchase onboarding flow' },
+    ]
+  },
+
+  glut: {
+    type: 'Bestseller · Email 5 Product Card',
+    title: 'Liposomal Glutathione',
+    sections: [
+      { label: 'Use cases', items: ['Cellular detox and antioxidant support', 'Liver natural detoxification', 'Antioxidant support for skin health'] },
+      { label: 'Active ingredients', text: 'Glutathione, CoQ10 (ubiquinol), PQQ (Pyrroloquinoline Quinone), Phosphatidylcholine (from sunflower lecithin), Riboflavin' },
+      { label: 'Clinical data', text: 'Registered clinical study on finished formula (UK Clinical Trials Registry). Approximately 3× higher absorption vs standard formulation (area under the curve). Single dose increased glutathione blood levels approximately 50% over baseline. Source: Clinical Study Outcome deck, Feb 2026.' },
+      { label: 'Email 5 card angle', text: 'Lead with the clinical data the consumer already read in Email 3. "The clinical data you already read: the liposomal formula achieved approximately 3× higher absorption versus the standard formulation."' },
+      { label: '⚠ Clinical note', text: 'Do not put a specific "3×" callout on the product PDP per Clinical Study Outcome deck guidelines. Brand-level claim is permissible ("Cymbiotika\'s liposomal formulas deliver 3× more absorption") but product-level placement requires legal confirmation.', alert: true },
+    ]
+  },
+
+  mag: {
+    type: 'Bestseller · Email 5 Product Card',
+    title: 'Liposomal Magnesium Complex',
+    sections: [
+      { label: 'Use cases', items: ['Sleep — relaxation and restful sleep', 'Stress — nervous system support', 'Cognitive function — memory and learning support', 'Cardiovascular health'] },
+      { label: 'Active ingredients', text: 'GIVOMAG™ Magnesium Glycerophosphate, Magnesium Taurinate, Magnesium Biglycinate, Phosphatidylcholine (from sunflower lecithin). Three-form magnesium complex.' },
+      { label: 'Clinical outcomes (Magnesium Complex study — 60 participants, 2 weeks)', items: [
+        'Day 3: Statistically significant improvement (p<0.001) in frequency of low energy levels and muscle tension/cramping',
+        'Day 7: Statistically significant improvement in sleep quality, mood, stress regulation, muscle tension, relaxation',
+        'Day 14: 82% agreed better able to regulate stress · 78% better-balanced mood and greater relaxation · 75% feel calmer',
+        '96.43% reported easy on the stomach'
+      ]},
+      { label: 'Email 5 card angle', text: 'Lead with the timeline specificity — Day 3/7/14. "Day 3: energy and muscle tension. Day 7: sleep, mood, stress, relaxation. Day 14: 82% better stress regulation." The timeline is the most tangible clinical data in the entire flow.' },
+      { label: 'Study source', text: 'Single-arm intervention clinical trial. 60 participants. 2-week study period. Source: Mag_complex_study.pdf' },
+    ]
+  },
+
+  vitc: {
+    type: 'Bestseller · Email 5 Product Card',
+    title: 'Liposomal Vitamin C',
+    sections: [
+      { label: 'Use cases', items: ['Immune defence', 'Collagen production — skin hydration and elasticity', 'Antioxidant cellular protection', 'Healthy aging'] },
+      { label: 'Active ingredients', text: 'Vitamin C (Ascorbic Acid 80% + Sodium Ascorbate 20%), Potassium (from Potassium Bicarbonate), Biotin, Phosphatidylcholine' },
+      { label: 'Clinical positioning', text: 'Uses the same patented liposomal delivery technology and phospholipid base as the Glutathione and D3 formulas tested in the registered clinical study. No specific Vitamin C AUC data available from the registered study.' },
+      { label: '⚠ Claims guardrail', text: 'Per Clinical Study Outcome deck guidelines: do not put "3×" or a specific multiplier on the Vitamin C PDP or packaging material. Brand-level liposomal delivery claim is permissible. Email 5 card should reference the shared delivery mechanism, not a specific absorption figure for this formula.', alert: true },
+      { label: 'Email 5 card angle', text: '"The same patented liposomal delivery technology and phospholipid base as the formulas in the registered clinical study — engineered to protect the nutrient through the stomach and deliver it intact to the absorption site."' },
+    ]
+  },
+
+  d3: {
+    type: 'Bestseller · Email 5 Product Card',
+    title: 'Liposomal Vitamin D3 + K2 + CoQ10',
+    sections: [
+      { label: 'Use cases', items: ['Bone density and strength', 'Immune defence', 'Cardiovascular health', 'Healthy aging support'] },
+      { label: 'Active ingredients', text: 'Vitamin D3 (Cholecalciferol from Lichen — vegan), Vitamin K2 MK-4, Vitamin K2 MK-7, CoQ10 (ubiquinol), Phosphatidylcholine (from sunflower lecithin)' },
+      { label: 'Clinical data (D3 — from registered study)', items: [
+        'AUC approximately 200 ng.h/mL (Cymbiotika) vs approximately 105 ng.h/mL (comparator) — approximately 2× total absorption',
+        'Statistically significant difference (asterisk on chart)',
+        'At 48 hours: Cymbiotika maintained positive elevation above baseline; comparator returned to near-baseline — sustained bioavailability',
+        '1.88× higher absorption to be exact (approximately 2-fold)'
+      ]},
+      { label: 'Email 5 card angle', text: '"D3 clinical data: approximately 2× higher total absorption (area under the curve) versus standard formulation. Sustained elevation at 48 hours while the comparator returned to near-baseline. Statistically significant."' },
+      { label: 'Source', text: 'Clinical Study Outcome deck, Feb 2026, slide 5. Verify all figures with science team before publishing.' },
+    ]
+  },
+
+};
+
+// ── PANEL FUNCTIONS ───────────────────────────────────────────────────────────
+function openPanel(id) {
+  const d = DATA[id];
+  if (!d) return;
+
+  document.getElementById('panel-type').textContent = d.type;
+  document.getElementById('panel-title').textContent = d.title;
+
+  let html = '';
+  (d.sections || []).forEach(sec => {
+    html += '<div class="panel-section">';
+    html += `<div class="panel-section-label">${sec.label}</div>`;
+
+    if (sec.alert && typeof sec.text === 'string') {
+      html += `<div class="alert-box">${sec.text}</div>`;
+    } else if (sec.code) {
+      html += `<div class="code-block">${escHtml(sec.code)}</div>`;
+    } else if (sec.text) {
+      html += `<p>${sec.text}</p>`;
+    }
+
+    if (sec.items) {
+      html += '<ul class="detail-list">';
+      sec.items.forEach(item => {
+        html += `<li>${item}</li>`;
+      });
+      html += '</ul>';
+    }
+
+    if (sec.pill) {
+      html += `<div class="route-pills"><span class="route-pill" onclick="closePanel(); setTimeout(()=>openPanel('${sec.pill}'),200)">${sec.text}</span></div>`;
+      html = html.replace(`<p>${sec.text}</p>`, '');
+    }
+
+    html += '</div>';
+  });
+
+  document.getElementById('panel-body').innerHTML = html;
+  document.getElementById('detail-panel').classList.add('open');
+  document.getElementById('panel-overlay').classList.add('open');
+
+  document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById(id) || document.querySelector(`[data-id="${id}"]`);
+  if (el) el.classList.add('active');
+}
+
+function closePanel() {
+  document.getElementById('detail-panel').classList.remove('open');
+  document.getElementById('panel-overlay').classList.remove('open');
+  document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+</script>
+</div><!-- /.wrap -->
+</body>
+</html>
